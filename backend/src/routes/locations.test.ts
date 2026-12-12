@@ -74,4 +74,25 @@ describe('locations API', () => {
     expect(listResponse.body.locations).toHaveLength(1);
     expect(listResponse.body.locations[0].weather.condition).toBe('Cloudy');
   });
+
+  it('deletes a location', async () => {
+    const createResponse = await request(app)
+      .post('/api/locations')
+      .send({ latitude: 1.3, longitude: 103.8 })
+      .expect(201);
+
+    const locationId = createResponse.body.id;
+
+    await request(app).delete(`/api/locations/${locationId}`).expect(204);
+
+    await request(app).get(`/api/locations/${locationId}`).expect(404);
+  });
+
+  it('returns 404 when deleting a location that does not exist', async () => {
+    await request(app).delete('/api/locations/999999').expect(404);
+  });
+
+  it('returns 422 when deleting with a non-numeric locationId', async () => {
+    await request(app).delete('/api/locations/not-a-number').expect(422);
+  });
 });
