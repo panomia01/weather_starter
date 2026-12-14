@@ -38,28 +38,30 @@ export function Hero() {
 
   return (
     <main className="flex-1 overflow-y-auto">
-      <div className="mx-auto flex max-w-5xl flex-col gap-3 p-6 lg:p-8">
-        <header className="flex flex-col items-center pt-6 pb-2 text-center">
-          {isHome && (
-            <div className="mb-2 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">
-              <LocationIcon className="h-3 w-3" />
-              <span>Home</span>
+      <div className="weather-content mx-auto flex max-w-5xl flex-col gap-3 p-6 lg:p-8">
+        <div className="weather-hero mx-auto w-full max-w-xs rounded-2xl border border-white/20 bg-white/[0.08] p-5 text-center shadow-[0_0_24px_rgba(255,255,255,0.08)] backdrop-blur-xl">
+          <header className="flex flex-col items-center">
+            {isHome && (
+              <div className="mb-2 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">
+                <LocationIcon className="h-3 w-3" />
+                <span>Home</span>
+              </div>
+            )}
+            <h1 className="text-3xl font-light leading-tight text-white">{area}</h1>
+            <div className="hero-temperature mt-2 text-7xl font-extralight leading-none tracking-tight text-white">
+              {temperature}
             </div>
-          )}
-          <h1 className="text-4xl font-light leading-tight text-white">{area}</h1>
-          <div className="mt-2 text-[6.5rem] font-extralight leading-none tracking-tight text-white">
-            {temperature}
-          </div>
-          <div className="mt-1 text-lg text-white/90">{condition}</div>
-          <div className="mt-1 text-sm text-white/70 tabular-nums">
-            H:{high} L:{low}
-          </div>
-          {observed && <div className="mt-3 text-xs text-white/55">Updated {observed}</div>}
-        </header>
+            <div className="mt-1 text-lg text-white/90">{condition}</div>
+            <div className="mt-1 text-sm text-white/70 tabular-nums">
+              H:{high} L:{low}
+            </div>
+            {observed && <div className="mt-3 text-xs text-white/55">Updated {observed}</div>}
+          </header>
 
-        {validPeriod && (
-          <p className="px-2 pb-1 text-center text-xs text-white/65">{validPeriod}</p>
-        )}
+          {validPeriod && (
+            <p className="mt-2 px-2 text-center text-xs text-white/65">{validPeriod}</p>
+          )}
+        </div>
 
         <HourlyStrip periods={selected.weather?.forecast_periods} />
         <TenDayForecast weather={selected.weather} />
