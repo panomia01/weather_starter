@@ -4,6 +4,8 @@ const themes = [
   { id: 'apple', name: 'apple' },
   { id: 'cloudglass', name: 'Cloudglass' },
   { id: 'tropical-modern', name: 'Tropical Modern' },
+  { id: 'meteorology-lab', name: 'Meteorology Lab' },
+  { id: 'midnight-observatory', name: 'Midnight Observatory' },
 ] as const;
 type Theme = (typeof themes)[number]['id'];
 const storageKey = 'weather-starter.theme';

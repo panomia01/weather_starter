@@ -2,6 +2,8 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { App } from './App';
 import './index.css';
+import './themes/meteorology-lab.css';
+import './themes/midnight-observatory.css';
 
 const root = document.getElementById('root');
 
